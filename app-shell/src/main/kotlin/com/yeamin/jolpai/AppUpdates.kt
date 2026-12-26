@@ -18,6 +18,11 @@ import java.net.URL
 object JolpaiLinks {
     const val DEVELOPER_NAME = "Md Yeamin Talukder"
     const val DEVELOPER_GITHUB = "https://github.com/Yeamin-Talukder"
+    const val SUPPORT_EMAIL = "mdyeamen611@gmail.com"
+    const val DEVELOPER_FACEBOOK = "https://www.facebook.com/2.YH.am.IN"
+    const val DEVELOPER_INSTAGRAM = "https://www.instagram.com/yh_am_in/"
+    const val DEVELOPER_LINKEDIN = "https://www.linkedin.com/in/yh-am-in/"
+    const val DEVELOPER_WEBSITE = "https://yh-am-in.netlify.app/"
     const val REPO = "https://github.com/Yeamin-Talukder/jolpai-keyboard"
     const val RELEASES = "$REPO/releases"
     const val LATEST_RELEASE = "$REPO/releases/latest"
@@ -37,6 +42,14 @@ data class ChangelogRelease(val version: String, val date: String?, val changes:
 object Changelog {
     /** Newest first. */
     val RELEASES: List<ChangelogRelease> = listOf(
+        ChangelogRelease(
+            "0.17.2", "26 Dec 2026",
+            listOf(
+                "Hold time goes down to 40 ms, in finer steps, for faster corner letters (Typing & gestures)",
+                "Report a problem by email: it opens addressed to the developer with your report filled in",
+                "Contact the developer on Facebook, Instagram, LinkedIn or the website from Report a problem",
+            ),
+        ),
         ChangelogRelease(
             "0.17.1", "25 Dec 2026",
             listOf(

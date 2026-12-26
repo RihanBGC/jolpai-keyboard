@@ -1,8 +1,11 @@
 package com.yeamin.jolpai
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,7 +38,8 @@ import com.yeamin.jolpai.ui.R as UiR
 /**
  * Report a bug: the user describes it, sees exactly which phone and app details go with it, and
  * then either continues on GitHub, where the issue opens filled in (labelled "bug") for them to
- * submit, or shares it as text by email or a chat app, which needs no account.
+ * submit, or emails it to the developer, or shares it as text with another app. The developer's
+ * social pages are listed too; those can't be filled in, so the report is copied to paste there.
  * Nothing is sent from the app itself, so no GitHub key is ever stored in it.
  */
 @Composable
@@ -51,12 +55,14 @@ fun BugReportScreen(settings: KeyboardSettings, setup: SetupStatus, onBack: () -
     var showDetails by rememberSaveable { mutableStateOf(false) }
     val details = BugReport.details(info, extras, settings, setup)
     val ready = summary.isNotBlank() || what.isNotBlank()
+    val text = BugReportText(summary, what, steps, expected)
+    val sent = details.takeIf { includeDetails }
 
     SettingsScaffold(tr("Report a problem", "সমস্যা জানান"), onBack) {
         Text(
             tr(
-                "Tell us what went wrong. Then send it on GitHub (a free account is needed), or share it by email or a message.",
-                "কী সমস্যা হয়েছে লিখুন। তারপর GitHub-এ পাঠান (একটি ফ্রি অ্যাকাউন্ট লাগবে), অথবা ইমেইল বা মেসেজে শেয়ার করুন।",
+                "Tell us what went wrong. Then send it by email, on GitHub (a free account is needed), or any other way below.",
+                "কী সমস্যা হয়েছে লিখুন। তারপর ইমেইলে, GitHub-এ (একটি ফ্রি অ্যাকাউন্ট লাগবে) বা নিচের অন্য কোনো উপায়ে পাঠান।",
             ),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -118,8 +124,7 @@ fun BugReportScreen(settings: KeyboardSettings, setup: SetupStatus, onBack: () -
         )
         Button(
             onClick = {
-                val text = BugReportText(summary, what, steps, expected)
-                openLink(context, BugReport.issueUrl(text, details.takeIf { includeDetails }) { Uri.encode(it) })
+                openLink(context, BugReport.issueUrl(text, sent) { Uri.encode(it) })
             },
             enabled = ready,
             modifier = Modifier.fillMaxWidth().height(56.dp),
@@ -128,17 +133,59 @@ fun BugReportScreen(settings: KeyboardSettings, setup: SetupStatus, onBack: () -
             Text(tr("  Continue on GitHub", "  GitHub-এ এগিয়ে যান"), style = MaterialTheme.typography.titleMedium)
         }
         OutlinedButton(
+            onClick = { emailReport(context, BugReport.emailUrl(text, sent) { Uri.encode(it) }) },
+            modifier = Modifier.fillMaxWidth().height(56.dp),
+        ) {
+            MsIcon(UiR.drawable.ms_mail, null)
+            Text(tr("  Send by email", "  ইমেইলে পাঠান"), style = MaterialTheme.typography.titleMedium)
+        }
+        OutlinedButton(
             onClick = {
-                val text = BugReportText(summary, what, steps, expected)
-                shareReport(context, BugReport.title(text), BugReport.plainText(text, details.takeIf { includeDetails }))
+                shareReport(context, BugReport.title(text), BugReport.plainText(text, sent))
             },
             enabled = ready,
             modifier = Modifier.fillMaxWidth().height(56.dp),
         ) {
             MsIcon(UiR.drawable.ms_share, null)
-            Text(tr("  Send by email or share", "  ইমেইল বা মেসেজে পাঠান"), style = MaterialTheme.typography.titleMedium)
+            Text(tr("  Share with another app", "  অন্য অ্যাপে শেয়ার করুন"), style = MaterialTheme.typography.titleMedium)
+        }
+        SettingsGroup(tr("Contact the developer", "ডেভেলপারের সাথে যোগাযোগ")) {
+            // These pages can't be opened with a message filled in: copy the report to paste there.
+            val open = { url: String ->
+                if (ready) copyText(context, "${BugReport.title(text)}\n\n${BugReport.plainText(text, sent)}", tr("Report copied. Paste it in your message.", "রিপোর্ট কপি হয়েছে। মেসেজে পেস্ট করুন।"))
+                openLink(context, url)
+            }
+            SettingsItem("Facebook", tr("Send a message", "মেসেজ পাঠান"), UiR.drawable.ms_chat) { open(JolpaiLinks.DEVELOPER_FACEBOOK) }
+            SettingsItem("Instagram", "@yh_am_in", UiR.drawable.ms_chat) { open(JolpaiLinks.DEVELOPER_INSTAGRAM) }
+            SettingsItem("LinkedIn", "yh-am-in", UiR.drawable.ms_person) { open(JolpaiLinks.DEVELOPER_LINKEDIN) }
+            SettingsItem(tr("Website", "ওয়েবসাইট"), "yh-am-in.netlify.app", UiR.drawable.ms_language) { openLink(context, JolpaiLinks.DEVELOPER_WEBSITE) }
+        }
+        if (ready) {
+            SettingsNote(
+                tr(
+                    "Opening Facebook, Instagram or LinkedIn also copies your report, so you can paste it in a message.",
+                    "Facebook, Instagram বা LinkedIn খুললে আপনার রিপোর্ট কপি হয়ে যাবে, মেসেজে পেস্ট করতে পারবেন।",
+                ),
+            )
         }
     }
+}
+
+/** The phone's email app, addressed to the developer. With no email app, the address is copied. */
+private fun emailReport(context: Context, url: String) {
+    if (!context.startFirst(Intent(Intent.ACTION_SENDTO, Uri.parse(url)))) {
+        copyText(
+            context, JolpaiLinks.SUPPORT_EMAIL,
+            tr("No email app found. Address copied: ", "কোনো ইমেইল অ্যাপ নেই। ঠিকানা কপি হয়েছে: ") + JolpaiLinks.SUPPORT_EMAIL,
+        )
+    }
+}
+
+private fun copyText(context: Context, text: String, message: String) {
+    val copied = runCatching {
+        context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Jolpai", text))
+    }.isSuccess
+    if (copied) Toast.makeText(context, message, Toast.LENGTH_LONG).show()
 }
 
 /** Android's share sheet with the report: the user picks the app and who gets it. */

@@ -176,7 +176,7 @@ fun AboutScreen(onBack: () -> Unit, onReport: (() -> Unit)? = null) {
             ) { showChanges = true }
             SettingsItem(
                 tr("Report a problem", "সমস্যা জানান"),
-                tr("Describe it and send it on GitHub", "কী হয়েছে লিখে GitHub-এ পাঠান"),
+                tr("By email, GitHub, Facebook and more", "ইমেইল, GitHub, Facebook ও আরও উপায়ে"),
                 UiR.drawable.ms_bug_report,
             ) {
                 if (onReport != null) onReport() else openLink(context, AppUpdates.issueUrl(info) { Uri.encode(it) })

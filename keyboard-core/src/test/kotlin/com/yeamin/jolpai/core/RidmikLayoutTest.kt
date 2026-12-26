@@ -131,6 +131,6 @@ class RidmikLayoutTest {
         assertEquals(200L, controller.state.value.longPressMs) // the default: quick
         controller.updateSettings(KeyboardSettings(longPressMs = 500))
         assertEquals(500L, controller.state.value.longPressMs)
-        assertTrue(com.yeamin.jolpai.core.settings.LONG_PRESS_RANGE.first >= 100)
+        assertTrue(com.yeamin.jolpai.core.settings.LONG_PRESS_RANGE.first == 40)
     }
 }

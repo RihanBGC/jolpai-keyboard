@@ -45,7 +45,7 @@ object SettingsIndex {
         screen(Destination.ABOUT, "About Jolpai", "জলপাই সম্পর্কে", "about version update new release info help")
         screen(Destination.STATS, "Typing stats", "টাইপিংয়ের হিসাব", "stats statistics speed wpm accuracy count words typed gati")
         screen(Destination.QUICK_SETUP, "Easy setup", "সহজ সেটআপ", "easy setup quick start welcome ridmik gboard old keyboard style classic simple modern")
-        screen(Destination.REPORT_BUG, "Report a problem", "সমস্যা জানান", "bug problem report issue feedback complaint error shomoshya")
+        screen(Destination.REPORT_BUG, "Report a problem", "সমস্যা জানান", "bug problem report issue feedback complaint error shomoshya email mail contact facebook instagram linkedin developer")
 
         // ---- Languages & layouts
         val lang = Destination.LANGUAGES

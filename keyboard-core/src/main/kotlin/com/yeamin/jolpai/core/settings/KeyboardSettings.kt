@@ -311,7 +311,7 @@ enum class SplitKeys(val storageKey: String, val label: String) {
 const val DEFAULT_LONG_PRESS_MS = 200
 
 /** Hold times the settings allow (ms): quick for Bangla hint letters, slower for careful typists. */
-val LONG_PRESS_RANGE = 150..800
+val LONG_PRESS_RANGE = 40..800
 
 /** Key-press vibration. SYSTEM uses the phone's own keyboard vibration and its setting. */
 enum class HapticLevel(val storageKey: String, val label: String, val millis: Long, val amplitude: Int) {

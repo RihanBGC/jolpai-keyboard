@@ -13,7 +13,10 @@ data class BugReportText(
     val whatHappened: String,
     val steps: String = "",
     val expected: String = "",
-)
+) {
+    /** Nothing written yet. */
+    val isBlank: Boolean get() = listOf(summary, whatHappened, steps, expected).all { it.isBlank() }
+}
 
 /**
  * A bug report as a GitHub issue: the user's words, then (if they agree) the phone, app and
@@ -119,6 +122,17 @@ object BugReport {
         }
         appendLine()
         append("Sent from Jolpai's bug form.")
+    }
+
+    /**
+     * The link that opens an email to the developer with the subject and report filled in. With
+     * nothing written in the form, the email has a space to write in instead of "(not given)".
+     */
+    fun emailUrl(text: BugReportText, details: List<Pair<String, String>>?, encode: (String) -> String): String {
+        val subject = if (text.isBlank) "Jolpai Keyboard: problem report" else "Jolpai Keyboard: ${title(text)}"
+        val body = plainText(text, details).let { if (text.isBlank) it.replaceFirst("(not given)", "\n") else it }
+        // Email line breaks are CRLF (RFC 6068).
+        return "mailto:${JolpaiLinks.SUPPORT_EMAIL}?subject=${encode(subject)}&body=${encode(body.replace("\n", "\r\n"))}"
     }
 
     /**

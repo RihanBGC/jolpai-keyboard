@@ -62,9 +62,11 @@ minute after it was copied, unless you pin it.
   **Update**, only when you tap it, downloads the new APK and its checksum file from the
   GitHub release into the app's cache, checks both and the signing key, and hands the APK to
   Android's installer, which asks you to confirm. The file is deleted afterwards.
-  **Report a problem** opens a GitHub issue page in your browser with the app version,
-  Android version, phone model and processor type filled in; nothing is sent until you
-  submit it yourself.
+  **Report a problem** opens a GitHub issue page in your browser, an email to the developer,
+  or your phone's share sheet, with what you wrote and (unless you turn it off) your phone,
+  app and settings details filled in; the page shows exactly what is included. Nothing is
+  sent until you submit it yourself. Opening the developer's Facebook, Instagram or LinkedIn
+  page from there copies the report, so you can paste it.
 - **✨ AI proofreading** (Check card, only on phones with Google's on-device AI, Gemini Nano):
   the text is proofread on the phone by Android's AICore system app; it is not sent to a server.
   The AI model is managed and downloaded by AICore when you first use it. The button only

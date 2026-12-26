@@ -341,7 +341,7 @@ private fun LongPressSetting(current: Int, onChange: (Int) -> Unit) {
             }
         }
         Spacer(Modifier.height(8.dp))
-        // A smooth slider (no tick marks); the value snaps to 25 ms steps and saves on release.
+        // A smooth slider (no tick marks); the value snaps to 10 ms steps and saves on release.
         Slider(
             value = dragging ?: current.toFloat(),
             onValueChange = { dragging = it },
@@ -374,7 +374,7 @@ private fun LongPressSetting(current: Int, onChange: (Int) -> Unit) {
     }
 }
 
-private fun snap(v: Float): Int = ((v / 25f).roundToInt() * 25).coerceIn(LONG_PRESS_RANGE)
+private fun snap(v: Float): Int = ((v / 10f).roundToInt() * 10).coerceIn(LONG_PRESS_RANGE)
 
 /**
  * The contact-names switch. Turning it on asks Android for contacts access; it shows as on only

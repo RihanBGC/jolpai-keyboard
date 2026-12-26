@@ -261,7 +261,7 @@ A big one: Jolpai now feels like the keyboard you already know, with a smarter s
 
 **Also**
 - ↩️ **Undo and Redo that work in every app**: swipe the top bar left or right; a pill fills to show the action is ready, and you can slide back to cancel.
-- 🐞 **Report a bug** from the home screen (or About → Report a problem): write what happened and Jolpai opens a GitHub issue filled in with your phone and app details. You see exactly what is included and can leave it out; never your typing, words or clipboard. Needs a GitHub account.
+- 🐞 **Report a bug** from the home screen (or About → Report a problem): write what happened, then send it by email, as a GitHub issue, or through any app, filled in with your phone and app details; the developer's Facebook, Instagram, LinkedIn and website are there too. You see exactly what is included and can leave it out; never your typing, words or clipboard. Only GitHub needs an account.
 
 Earlier, in 0.13.1–0.13.3: the keyboard chooser and settings buttons work on vivo and similar phones, no empty band under the keyboard on Android 14 and older phones, and landscape fixes. In 0.13.0: a **new logo** (an olive as the lit key and a leaf) and a **launch animation** on Android 12+. In 0.12.0: **hold Enter for emoji**, **hold Enter and slide to select**, trackpad ticks on every cursor step, and emoji/clipboard above the keyboard or in place of the keys. In 0.11.0: **on-device AI for English** (next word from your sentence, smarter autocorrect, emoji by meaning), **Bangla next words** from the first word, learned phrases, the **প্রভাত** layout and clean vowel-sign keys. In 0.10.x: update right inside the app (About → **Update**, checked before it installs). In 0.9.0: the new app ID **`com.yeamin.jolpai`** (coming from 0.7.0 or 0.8.0, [move your data once](#-download--install)).
 
@@ -636,7 +636,7 @@ signed APKs, and publishes them with the notes and checksums.
 - **Suggestions:** the strip shows what you typed, the best suggestion and one more. With Autocorrect on (Suggestions settings; off by default), a highlighted middle suggestion is what space turns your word into; press Backspace right after to undo. Tap your own word to keep it, then "Add to dictionary".
 - **Next word:** after a space, the strip suggests words you often type next (after the last one or two words; recent habits count more). In Bangla it also uses a ranked list from open text, so it works from the first word.
 - **Shift:** tap for one capital; double-tap for caps lock. **Two spaces** type `. ` (English) or `। ` (Bangla).
-- **Hold a key** for more characters (accents, digits, the shifted Bangla letter, ৎ ঃ ঁ). Set the hold time (150–800 ms, 200 ms by default) in Typing & gestures.
+- **Hold a key** for more characters (accents, digits, the shifted Bangla letter, ৎ ঃ ঁ). Set the hold time (40–800 ms, 200 ms by default) in Typing & gestures.
 - **Number fields** get a calculator-style pad, phone fields a dial pad. Hold a digit for its Bangla form (hold 0 on the dial pad for +).
 - **Calculator:** type `250*4` and tap `= 1000` in the strip (or type `12*3+4=` to add the answer after "=").
 - **Predictive touch:** likely next keys get a little more room near their edges; a tap in the middle of a key always types it. Turn it off or reset it in Typing & gestures.

@@ -63,6 +63,23 @@ class BugReportTest {
         assertFalse(BugReport.plainText(text, null).contains("Pixel"))
     }
 
+    @Test fun `email goes to the developer with the report filled in`() {
+        val url = BugReport.emailUrl(BugReportText("ৎ & more", "Types nothing\nat all"), details, encode)
+        assertTrue(url.startsWith("mailto:mdyeamen611@gmail.com?subject="))
+        val (subject, body) = url.substringAfter("?subject=").split("&body=").map { java.net.URLDecoder.decode(it, "UTF-8") }
+        assertEquals("Jolpai Keyboard: Bug: ৎ & more", subject)
+        assertTrue(body.contains("Types nothing\r\nat all"))
+        assertTrue(body.contains("Phone: Google Pixel 7 Pro (cheetah)"))
+    }
+
+    @Test fun `an empty form still opens a usable email`() {
+        val url = BugReport.emailUrl(BugReportText("", ""), null, encode)
+        val text = java.net.URLDecoder.decode(url, "UTF-8")
+        assertTrue(text.contains("subject=Jolpai Keyboard: problem report&"))
+        assertFalse(text.contains("(not given)"))
+        assertFalse(text.contains("Pixel"))
+    }
+
     @Test fun `table cells can't break the table`() {
         val body = BugReport.body(BugReportText("s", "w"), listOf("Theme" to "a|b\nc"))
         assertTrue(body.contains("| Theme | a/b c |"))
